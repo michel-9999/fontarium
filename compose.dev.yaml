@@ -1,0 +1,20 @@
+services:
+  fontarium:
+    image: fontarium:dev
+    build: .
+    init: true
+    container_name: FontariumDev
+    user: "99:100"
+    ports: ["127.0.0.1:8765:8080"]
+    volumes: ["config:/config", "originals:/library", "inbox:/inbox:ro"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    stop_grace_period: 45s
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=256m
+    read_only: true
+    pids_limit: 128
+volumes:
+  config:
+  originals:
+  inbox:

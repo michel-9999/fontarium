@@ -1,0 +1,7 @@
+{
+  "name": "fontarium-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "test": "node studio.cjs" },
+  "devDependencies": { "playwright": "1.62.1" }
+}

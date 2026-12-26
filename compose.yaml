@@ -1,0 +1,26 @@
+services:
+  fontarium:
+    image: ghcr.io/michel-9999/fontarium:latest
+    container_name: Fontarium
+    restart: unless-stopped
+    init: true
+    user: "${FONTARIUM_UID:-99}:${FONTARIUM_GID:-100}"
+    ports:
+      - "${FONTARIUM_PORT:-8765}:8080"
+    environment:
+      TZ: "${TZ:-Europe/Brussels}"
+      FONTARIUM_MAX_UPLOAD_MB: "${FONTARIUM_MAX_UPLOAD_MB:-512}"
+      FONTARIUM_SECURE_COOKIES: "${FONTARIUM_SECURE_COOKIES:-false}"
+      FONTARIUM_ALLOWED_HOSTS: "${FONTARIUM_ALLOWED_HOSTS:-}"
+    volumes:
+      - "${CONFIG_PATH:-/mnt/cache/appdata/fontarium}:/config"
+      - "${LIBRARY_PATH:-/mnt/user/fonts/library}:/library"
+      - "${INBOX_PATH:-/mnt/user/fonts/inbox}:/inbox:ro"
+    stop_grace_period: 45s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=256m
+    read_only: true
+    pids_limit: 128

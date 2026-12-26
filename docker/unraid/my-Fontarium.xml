@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Container version="2">
+  <Name>Fontarium</Name>
+  <Repository>ghcr.io/michel-9999/fontarium:latest</Repository>
+  <Registry>https://github.com/michel-9999/fontarium/pkgs/container/fontarium</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support/>
+  <Project>https://github.com/michel-9999/fontarium</Project>
+  <Overview>Self-hosted type library. Requires the public Fontarium image on GHCR. Existing installations should keep their current paths. Get the first-run token with docker exec Fontarium python -m app.cli token. Health endpoints are /healthz and /readyz. Default user is 99:100.</Overview>
+  <Category>Productivity: Tools:</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <ExtraParams>--user=99:100 --init --cap-drop=ALL --security-opt=no-new-privileges:true --read-only --tmpfs=/tmp:rw,noexec,nosuid,nodev,size=256m --pids-limit=128 --stop-timeout=45</ExtraParams>
+  <Config Name="Web interface" Target="8080" Default="8765" Mode="tcp" Description="Host port" Type="Port" Display="always" Required="true" Mask="false">8765</Config>
+  <Config Name="Application data" Target="/config" Default="/mnt/cache/appdata/fontarium" Mode="rw" Description="SQLite, settings, caches and backups. Direct local pool path." Type="Path" Display="always" Required="true" Mask="false">/mnt/cache/appdata/fontarium</Config>
+  <Config Name="Font library" Target="/library" Default="/mnt/user/fonts/library" Mode="rw" Description="Private, immutable original files" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/fonts/library</Config>
+  <Config Name="Inbox" Target="/inbox" Default="/mnt/user/fonts/inbox" Mode="ro" Description="Optional watched import folder" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/fonts/inbox</Config>
+  <Config Name="Time zone" Target="TZ" Default="Europe/Brussels" Mode="" Description="IANA time zone" Type="Variable" Display="always" Required="true" Mask="false">Europe/Brussels</Config>
+  <Config Name="Secure cookies" Target="FONTARIUM_SECURE_COOKIES" Default="false" Mode="" Description="Enable with HTTPS only" Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+</Container>
