@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Future changes will be listed here before the next release.
+- Added an AI development disclaimer to the README and adopted the MIT License for Fontarium. Future Docker images include the license at `/app/LICENSE`.
 
 ## 1.0.0
 
