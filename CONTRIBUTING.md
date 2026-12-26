@@ -11,4 +11,4 @@ For a proposed feature, describe the task you want to complete and any constrain
 3. Open a focused pull request. Explain any schema, deployment or security implications and describe how to validate the change. Include both light and dark screenshots for substantial UI work, using sample data.
 4. Wait for automated verification and review before merging. Only maintainers should publish packages or create release branches.
 
-Third-party material must have appropriate permissions and notices. No project-wide open-source license has been assigned.
+Fontarium is released under the [MIT License](LICENSE). Third-party material must have appropriate permissions and retain its [license notices](THIRD_PARTY.md).

@@ -31,11 +31,12 @@ WORKDIR /app
 COPY app/ ./app/
 COPY migrations/ ./migrations/
 COPY --from=client /build/dist/ ./frontend/dist/
-COPY THIRD_PARTY.md ./
+COPY LICENSE THIRD_PARTY.md ./
 RUN chmod -R a+rX /app
 USER 99:100
 EXPOSE 8080
 LABEL org.opencontainers.image.title="Fontarium" \
+      org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.source="https://github.com/michel-9999/fontarium" \
       org.opencontainers.image.version="1.0.0"
 HEALTHCHECK --interval=30s --timeout=6s --start-period=45s --retries=3 CMD ["python","-c","from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/readyz', timeout=4).close()"]

@@ -1,5 +1,12 @@
 # Fontarium
 
+> [!IMPORTANT]
+> **Disclaimer**
+>
+> Fontarium was **vibe coded with AI**. I came up with the idea, described the features I wanted, and gave feedback. ChatGPT and Codex wrote the code.
+>
+> Fontarium is provided **“as is” without warranty of any kind**, express or implied. Use it at your own risk and keep backups of your font library. See the [MIT License](LICENSE) for the full terms.
+
 [![Test and publish Fontarium](https://github.com/michel-9999/fontarium/actions/workflows/docker.yml/badge.svg?branch=main)](https://github.com/michel-9999/fontarium/actions/workflows/docker.yml)
 
 A self-hosted font library for one owner. Search local copies of Google Fonts alongside your own typefaces, compare them on a piece of real text, and keep collections for the projects you work on. Browsing, previews and organization work offline after import.
@@ -45,4 +52,8 @@ Open `http://127.0.0.1:8765`. For native development, CI commands and release in
 
 [Architecture](docs/ARCHITECTURE.md) · [API](CONTRACT.md) · [Security](docs/SECURITY.md) · [Backup and recovery](docs/DEPLOYMENT.md#offline-recovery) · [Benchmarks](docs/BENCHMARK.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Codex instructions](AGENTS.md)
 
-This repository contains application code and interface assets only. Keep personal fonts, backups and private settings out of issues and commits. Review licenses before enabling font exports. Third-party components have their own [notices](THIRD_PARTY.md). No open-source license for Fontarium itself has been selected.
+Keep personal fonts, backups and private settings out of issues and commits.
+
+## License
+
+Fontarium is released under the [MIT License](LICENSE). Bundled fonts and third-party components retain their [own licenses](THIRD_PARTY.md). Fonts you import or sync remain subject to their own terms. Check those terms before sharing or exporting fonts.
