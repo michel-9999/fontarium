@@ -13,6 +13,20 @@ A self-hosted font library for one owner. Search local copies of Google Fonts al
 
 **[Install on Unraid](INSTALL-UNRAID.md)** · **[Migrate an existing V1 library](INSTALL-UNRAID.md#switch-an-existing-local-v1-installation)** · [Docker Compose](docs/DEPLOYMENT.md#docker-compose) · [Container images](https://github.com/michel-9999/fontarium/pkgs/container/fontarium)
 
+## Screenshots
+
+These screenshots show Fontarium 1.0.0 with a sample library of 14 imported font families. Select any image to open it at full size.
+
+[![The library in dark mode shows “Moonrise” in nine typefaces, with favorites, collections and tags in the sidebar.](docs/screenshots/library.png)](docs/screenshots/library.png?raw=true)
+
+| Workbench | Collections |
+| :---: | :---: |
+| [![The workbench previews an Alpine title over a snowy village, with alternative fonts and typography controls.](docs/screenshots/workbench.png)](docs/screenshots/workbench.png?raw=true) | [![The Book covers collection in light mode compares “Wildflower” in six fonts alongside tags and star ratings.](docs/screenshots/collection.png)](docs/screenshots/collection.png?raw=true) |
+
+| Font family | Character map |
+| :---: | :---: |
+| [![The Fraunces family page shows letter measurements, a type tester, a five-star rating and design notes.](docs/screenshots/family.png)](docs/screenshots/family.png?raw=true) | [![The Fraunces character map shows the selected ampersand, its Unicode code point and the Copy character button.](docs/screenshots/glyphs.png)](docs/screenshots/glyphs.png?raw=true) |
+
 ## What you can do
 
 - Mirror Google Fonts from its official Git repository without an API key. Keep past releases and source notices alongside your own curation.
