@@ -19,28 +19,14 @@ Use this procedure for a container that Unraid manages through its **Docker** ta
 2. In Fontarium, note your family count and a few favorites or collections. Pause automatic sync and inbox scanning under **Settings → Sync**, save and wait for queued work to finish in **Jobs**. Resolve pending import reviews. Avoid library changes during the switch.
 3. Run **Settings → Storage → Check integrity**. Investigate errors before continuing. Make sure the appdata pool has room for a backup roughly the size of your originals plus the database.
 4. Choose **Create backup** on the same screen. Wait for success, then download the ZIP from **Settings → Jobs** to a private location outside the NAS. Test that copy with your archive tool. Keep your inbox, API key file, custom proxy settings and any generated exports separately. A project export cannot restore the database.
-5. For a full manifest and database check, use the short verification step below. If you already have an independent, verified backup, you can skip to step 2.
+5. Run the verification step below before changing the template. Have a separate private backup of any additional files you keep outside the application.
 
 #### Verify the backup and prefetch the image without a terminal
 
-In **Settings → User Scripts**, add a separate script named `Fontarium migration check`, leave scheduling disabled and select **Edit Script**. The plugin is available under **Apps → User Scripts**. Replace the sample archive name with the exact server-generated filename in Jobs. Adapt the container name if you changed it. Save and use **Run Script** in the foreground.
-
-```bash
-#!/bin/bash
-set -eu
-name=Fontarium
-archive=Fontarium-backup-7.zip
-image=ghcr.io/michel-9999/fontarium:1.0.0
-docker exec "$name" python -m app.cli verify "/config/archives/$archive"
-old=$(docker inspect --format '{{.Image}}' "$name")
-rollback="fontarium:rollback-${old:7:12}"
-docker image tag "$old" "$rollback"
-echo "Keep this local rollback tag — $rollback"
-docker pull "$image"
-echo "Backup verified and image available — $image"
-```
-
-This checks the server-side backup, adds an extra local tag to the currently running image and downloads the new image. It leaves the running container in place. Record the printed rollback tag. If any step fails, resolve that error first. The backup verification uses temporary space on both storage locations. Keep the downloaded copy even after verification.
+1. Open [check-v1-migration.sh](docker/unraid/check-v1-migration.sh), review it and click **Copy raw file**. This helper is for the original Fontarium 1.0.0 container.
+2. In Unraid go to **Settings → User Scripts → Add New Script**. Name it `Fontarium migration check`, leave scheduling disabled and select **Edit Script**. Paste the entire file. Only change `name=Fontarium` if you renamed the container. **Keep the existing share and pool settings.** The check reads paths from Docker.
+3. Save and use **Run Script** in the foreground. Leave the window open. The check verifies the mount access modes, an existing owner, idle jobs and the latest successful backup from the last 24 hours. It uses temporary space in both storage locations to check the database, manifest and every original. It tags the current image for rollback and pulls the replacement. It never starts another server, replaces the container or restores data.
+4. Save the printed `fontarium:rollback-…` tag and paths privately. Confirm the verified filename matches your download and the paths match the ones you recorded. Proceed only after **Check passed**. If the check fails, keep the current service running and resolve the error. A pull error such as `denied` can indicate a private package. See [first publication](docs/DEVELOPMENT.md#first-publication).
 
 ### 2. Change only the repository
 
