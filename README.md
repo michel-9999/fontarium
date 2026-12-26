@@ -1,0 +1,48 @@
+# Fontarium
+
+[![Test and publish Fontarium](https://github.com/michel-9999/fontarium/actions/workflows/docker.yml/badge.svg?branch=main)](https://github.com/michel-9999/fontarium/actions/workflows/docker.yml)
+
+A self-hosted font library for one owner. Search local copies of Google Fonts alongside your own typefaces, compare them on a piece of real text, and keep collections for the projects you work on. Browsing, previews and organization work offline after import.
+
+**[Install on Unraid](INSTALL-UNRAID.md)** · **[Migrate an existing V1 library](INSTALL-UNRAID.md#switch-an-existing-local-v1-installation)** · [Docker Compose](docs/DEPLOYMENT.md#docker-compose) · [Container images](https://github.com/michel-9999/fontarium/pkgs/container/fontarium)
+
+## What you can do
+
+- Mirror Google Fonts from its official Git repository without an API key. Keep past releases and source notices alongside your own curation.
+- Import TTF, OTF, WOFF, WOFF2, TTC, OTC and ZIP files through the browser or a read-only watched folder. Review ambiguous imports before combining them.
+- Preview a title across families. Filter for scripts, required characters, weight, format, variable axes and OpenType features. Save a search as a smart collection.
+- Inspect glyphs and styles, assign tags, stars and notes, or assemble project collections. Archiving a family preserves its files.
+- Compare faces, pair headings with body text and experiment with a background in the workbench. Save presets and export PNG or editable SVG previews.
+- Export permitted originals with notices and metadata. Create a separate private backup for recovery.
+
+## Run it
+
+The production image targets **Linux x86-64**. Use `ghcr.io/michel-9999/fontarium:latest` for the current stable build or select a published version such as `1.0.0`. Confirm the tag is available before changing an existing installation. Registry visibility is separate from repository visibility.
+
+| Container path | Access | Contents |
+|---|---|---|
+| `/config` | Read/write | SQLite, owner account, curation, provider cache, job records and archives. Keep this on a local disk. |
+| `/library` | Read/write | Immutable original files and notices |
+| `/inbox` | Read-only | Optional watched imports |
+| TCP `8080` | Default host port `8765` | UI and authenticated API |
+
+For a new installation, prepare the host directories for UID 99 and GID 100 and follow the [deployment guide](docs/DEPLOYMENT.md). Once the service is ready, run `docker exec Fontarium python -m app.cli token` privately and open the web interface to create the owner. Start a repository sync in **Settings → Sync** or import a local font first. A large sync can take time and several gigabytes of storage.
+
+**Existing users** should keep their original mounts and account. A fresh setup prompt after an update is a reason to stop and check the configuration path. Never initialize over a missing library.
+
+## Build from source
+
+A development instance with isolated named volumes and a loopback-only port can be started from a checkout.
+
+```sh
+docker compose -p fontarium-dev -f compose.dev.yaml up -d --build
+docker exec FontariumDev python -m app.cli token
+```
+
+Open `http://127.0.0.1:8765`. For native development, CI commands and release instructions, see [Development](docs/DEVELOPMENT.md). The Docker build compiles the client and installs hash-checked Python dependencies. No generated client bundle or dependency wheels are tracked here.
+
+## Project guide
+
+[Architecture](docs/ARCHITECTURE.md) · [API](CONTRACT.md) · [Security](docs/SECURITY.md) · [Backup and recovery](docs/DEPLOYMENT.md#offline-recovery) · [Benchmarks](docs/BENCHMARK.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Codex instructions](AGENTS.md)
+
+This repository contains application code and interface assets only. Keep personal fonts, backups and private settings out of issues and commits. Review licenses before enabling font exports. Third-party components have their own [notices](THIRD_PARTY.md). No open-source license for Fontarium itself has been selected.
