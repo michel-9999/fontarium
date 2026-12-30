@@ -41,6 +41,17 @@ const styleOffset = ref(0)
 const settings = ref(initialType())
 const sample = ref('Night & day')
 const size = ref(Math.max(28, Math.min(92, Math.floor(window.innerWidth / 9))))
+const paragraphs = [
+  'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+  'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+  'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+  'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.',
+  'Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.',
+]
+const paragraphCount = ref(3)
+const paragraphSize = ref(20)
+const visibleParagraphs = computed(() => paragraphs.slice(0, paragraphCount.value))
+const paragraphMissing = computed(() => unsupported(face.value, visibleParagraphs.value.join(' ')))
 const { name, problem: previewProblem } = useFace(() => face.value)
 const specimen = computed(() => face.value ? fontStyle(name.value, face.value, settings.value) : {})
 const missing = computed(() => unsupported(face.value, sample.value))
@@ -217,6 +228,22 @@ function formatCoverage(f:DetailedFace) {
               </div>
               <p v-if="missing" class="warning">Fallback characters in this sample · {{ missing }}</p>
             </article>
+            <article v-if="name" class="panel family-card paragraph-preview" aria-labelledby="paragraph-title">
+              <div class="tester-tools">
+                <h2 id="paragraph-title">Paragraph preview</h2>
+                <select v-model.number="paragraphCount" aria-label="Paragraph count">
+                  <option v-for="n in paragraphs.length" :key="n" :value="n">{{ n === 1 ? '1 paragraph' : n + ' paragraphs' }}</option>
+                </select>
+                <label>
+                  <input v-model.number="paragraphSize" type="range" min="12" max="36" aria-label="Paragraph size">
+                  <output>{{ paragraphSize }} px</output>
+                </label>
+              </div>
+              <p v-if="paragraphMissing" class="warning">Fallback characters in this sample · {{ paragraphMissing }}</p>
+              <div class="paragraph-text" lang="la" :style="{ ...specimen, fontSize: paragraphSize + 'px' }">
+                <p v-for="(paragraph, index) in visibleParagraphs" :key="index">{{ paragraph }}</p>
+              </div>
+            </article>
             <article v-if="face.axes.length || face.features.length" class="panel family-card">
               <TypeControls v-model="settings" :face="face" />
             </article>
@@ -373,7 +400,9 @@ h1{font-size:clamp(28px,2.4vw,36px);line-height:1.15}
 .inspect{position:absolute;left:15px;bottom:15px;width:36px;height:36px;display:grid;place-items:center}
 .inspect:hover{background:#3016211a;border-radius:8px}
 .inspect svg{width:22px;height:22px}
-.tester{padding-top:15px}
+.tester,.paragraph-preview{padding-top:15px}
+.paragraph-text{padding:19px 0 2px;color:var(--type);line-height:1.55;text-wrap:pretty}
+.paragraph-text p+p{margin-top:16px}
 .tester-tools{gap:17px;flex-wrap:wrap;padding-bottom:15px;border-bottom:1px solid var(--line)}
 .tester-tools h2{margin-right:auto;font-size:16px}
 .tester-tools label{display:flex;gap:13px;align-items:center;justify-content:flex-end;font-size:13px;color:var(--ui)}

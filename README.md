@@ -15,7 +15,7 @@ A self-hosted font library for one owner. Search local copies of Google Fonts al
 
 ## Screenshots
 
-These screenshots show Fontarium 1.0.0 with a sample library of 14 imported font families. Select any image to open it at full size.
+These screenshots show Fontarium with a sample library of 14 imported font families. Select any image to open it at full size.
 
 [![The library in dark mode shows “Moonrise” in nine typefaces, with favorites, collections and tags in the sidebar.](docs/screenshots/library.png)](docs/screenshots/library.png?raw=true)
 
@@ -25,20 +25,21 @@ These screenshots show Fontarium 1.0.0 with a sample library of 14 imported font
 
 | Font family | Character map |
 | :---: | :---: |
-| [![The Fraunces family page shows letter measurements, a type tester, a five-star rating and design notes.](docs/screenshots/family.png)](docs/screenshots/family.png?raw=true) | [![The Fraunces character map shows the selected ampersand, its Unicode code point and the Copy character button.](docs/screenshots/glyphs.png)](docs/screenshots/glyphs.png?raw=true) |
+| [![The Fraunces family page shows a headline in Type tester and three paragraphs of Lorem ipsum at 20 px below it.](docs/screenshots/family.png)](docs/screenshots/family.png?raw=true) | [![The Fraunces character map shows the selected ampersand, its Unicode code point and the Copy character button.](docs/screenshots/glyphs.png)](docs/screenshots/glyphs.png?raw=true) |
 
 ## What you can do
 
 - Mirror Google Fonts from its official Git repository without an API key. Keep past releases and source notices alongside your own curation.
 - Import TTF, OTF, WOFF, WOFF2, TTC, OTC and ZIP files through the browser or a read-only watched folder. Review ambiguous imports before combining them.
 - Preview a title across families. Filter for scripts, required characters, weight, format, variable axes and OpenType features. Save a search as a smart collection.
+- Compare a headline with body text in the same font. On a family's **Overview** tab, use [**Paragraph preview**](docs/screenshots/paragraph-preview.png?raw=true) below **Type tester** to try one to five paragraphs of Lorem ipsum at a separate size.
 - Inspect glyphs and styles, assign tags, stars and notes, or assemble project collections. Archiving a family preserves its files.
 - Compare faces, pair headings with body text and experiment with a background in the workbench. Save presets and export PNG or editable SVG previews.
 - Export permitted originals with notices and metadata. Create a separate private backup for recovery.
 
 ## Run it
 
-The production image targets **Linux x86-64**. Use `ghcr.io/michel-9999/fontarium:latest` for the current stable build or select a published version such as `1.0.0`. Confirm the tag is available before changing an existing installation. Registry visibility is separate from repository visibility.
+The production image targets **Linux x86-64**. Use `ghcr.io/michel-9999/fontarium:latest` for the current stable build or select a published version such as `1.1.0`. Confirm the tag is available before changing an existing installation. Registry visibility is separate from repository visibility.
 
 | Container path | Access | Contents |
 |---|---|---|

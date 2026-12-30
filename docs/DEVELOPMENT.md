@@ -54,10 +54,10 @@ For dependency updates, regenerate all direct and transitive Python pins and whe
 | Pull request or push to `main` | Test and build only |
 | Push to `develop` | Update `ghcr.io/michel-9999/fontarium:develop` |
 | Publish a regular GitHub release tagged `vX.Y.Z` | Publish `:X.Y.Z` and update `:latest` |
-| Create a branch named `release/X.Y.Z` | Alternate way to publish the same stable tags on branch creation |
+| Create a branch named `release/X.Y.Z` | Publish the stable images, then create the matching GitHub release from the changelog |
 | Run the workflow manually on `main` | Test only unless the publish box is selected |
 
-Use **one** stable publishing method per version. Reserve release branches for maintainers. Avoid reusing a published version or releasing an older version over `latest`. The [publish script](../.github/scripts/publish.sh) checks version consistency. A mismatched release tag or branch fails before upload.
+Use **one** stable publishing method per version. Reserve release branches for maintainers. Create them at a reviewed commit with a matching `## X.Y.Z` heading in `CHANGELOG.md`. The release job uses the workflow token after the container upload, so the resulting GitHub release does not trigger a second build. Avoid reusing a published version or releasing an older version over `latest`. The [publish script](../.github/scripts/publish.sh) checks version consistency. A mismatched release tag or branch fails before upload.
 
 ### Make a release
 
