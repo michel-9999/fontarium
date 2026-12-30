@@ -2,7 +2,7 @@
 # No published ports or host data. Only remove the resources this test created.
 set -euo pipefail
 
-image="${IMAGE:-fontarium:1.0.0}"
+image="${IMAGE:-fontarium:1.1.0}"
 name="fontarium-test-$$-${RANDOM}"
 scratch=$(mktemp -d)
 container=
